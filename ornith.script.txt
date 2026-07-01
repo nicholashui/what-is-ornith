@@ -1,0 +1,23 @@
+Ornith 1.0 is a family of open-source agentic coding language models released by DeepReinforce in late June 2026 under the MIT license. Unlike traditional models that only generate solutions, Ornith models learn to generate their own task-specific scaffolds and harnesses during training. This self-scaffolding capability allows them to autonomously design orchestration logic for complex agentic workflows.
+
+The family includes four model sizes. The 9B Dense model based on Qwen 3.5 is best for local and edge deployment with fast iteration. The 31B Dense model based on Gemma 4 offers balanced local and server use. The 35B MoE model provides strong performance with efficiency. And the 397B MoE flagship delivers maximum performance.
+
+All models share common traits. They are post-trained on strong base models and designed for agentic coding including planning, tool use, and code generation in realistic environments. They support long context up to 262K tokens in serving recipes and emit structured reasoning in think blocks along with tool calls.
+
+On benchmarks, the results are impressive. The 9B model scores 43.1 on Terminal-Bench 2.1 compared to just 21.3 for the base Qwen 3.5 9B and 42.1 for the much larger Gemma 4 31B. It hits 69.4 on SWE-Bench Verified. The flagship 397B achieves 77.5 on Terminal-Bench, beating Claude Opus 4.7 at 70.3, and 82.4 on SWE-Bench Verified. The 35B MoE also punches above its weight, sometimes beating the much larger Qwen 3.5 397B.
+
+The core technology is self-scaffolding. During reinforcement learning training, Ornith uses a two-stage process. First, given a task and previous scaffold, the model proposes an improved harness or orchestration logic. Then it generates a solution conditioned on the new scaffold. Rewards from successful rollouts update both the scaffold generator and the solution generator. This allows task-specific strategies to emerge automatically.
+
+Reward hacking safeguards include immutable execution environments, deterministic monitors that zero out invalid actions, and a frozen LLM judge as a veto layer. This approach reduces reliance on hand-crafted prompts and harnesses.
+
+For local inference, the 9B model with GGUF quantization at about 5.6 to 9.5 gigabytes is the most practical for consumer hardware, Macs, or machines with 16 gigabytes or more of VRAM. The recommended sampling parameters are temperature 0.6, top-p 0.95, and top-k 20. Full precision 9B can use 70 gigabytes or more of VRAM due to long chain-of-thought traces, so GGUF quantized versions are recommended for most users.
+
+For production serving, vLLM is recommended with prefix caching enabled for repeated context scenarios. SGLang is an alternative. Both expose an OpenAI-compatible API that works as a drop-in replacement.
+
+Notable real-world demonstrations include SVG generation, adaptive weather harness creation where the model automatically switches APIs when constraints change, bug fixing with Hermes Agent completing fixes in about 3 minutes using 22 tool calls, and interactive HTML simulations. Many early testers run it fully locally in private workspaces for privacy, zero cost, and no rate limits.
+
+Best practices for agent builders include using temperature 0.6 for most agentic tasks, always parsing and logging the think reasoning trace, leveraging the full 262K context for large codebases, letting Ornith propose candidate harnesses, and using hybrid setups with Ornith for dynamic scaffold generation plus stronger models for final verification.
+
+Current limitations include being primarily optimized for agentic coding rather than general-purpose chat, long chain-of-thought traces making inference slower, significant VRAM requirements at full precision, being very new with production patterns still emerging, and no native vision or multimodal capabilities. Early community impressions praise its adaptive harness creation and agentic reasoning, with the 9B GGUF being the sweet spot for most local users.
+
+Ornith 1.0 represents a meaningful step toward models that can help design their own cognitive tools. It is particularly exciting for developers building private, local-first, or self-improving agent systems.

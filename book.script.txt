@@ -1,0 +1,275 @@
+The story of artificial intelligence in software engineering spans decades, but the pace of transformation has accelerated dramatically since the introduction of large language models capable of understanding and generating code. From early autocomplete systems to fully autonomous coding agents, each generation of models not only writes better code but increasingly understands the broader context of software development, including testing, debugging, deployment, and system architecture.
+
+The earliest code-generation models treated programming as a sequence prediction problem. Given a prefix of tokens, the model predicted the next token. GitHub Copilot, powered by OpenAI Codex, introduced millions of developers to the concept of AI pair programming in 2021. While revolutionary at the time, these early systems operated at the level of individual functions or code snippets. They had no understanding of project-wide context, could not execute code to verify correctness, and operated in a purely generative mode without iterative refinement.
+
+The next wave brought models that could reason about entire files and multi-file changes. ChatGPT demonstrated that models could understand bug reports, generate patches, and explain complex code. However, these models still operated in a single-turn paradigm. The human provided context, the model responded, and any iteration required manual re-prompting.
+
+The transition to agentic coding models in 2024 and 2025 represented a paradigm shift. Rather than generating a single response, these models could plan multi-step solutions, execute code in sandboxed environments, observe results, and iterate. Systems like SWE-Agent, OpenHands, and Claude demonstrated that language models could function as autonomous software engineers when equipped with the right tools and scaffolding.
+
+A critical insight emerged from this agentic coding era. The quality of a model's output depends heavily on the scaffolding, which is the orchestration logic, prompt templates, tool configurations, and verification procedures that surround it. Two identical models could produce wildly different results depending on whether they were embedded in a well-designed agent harness or a naive single-turn loop.
+
+This observation led to an arms race in harness engineering. Companies and researchers invested heavily in crafting the perfect system prompts, designing multi-step verification pipelines, and building sophisticated tool-use frameworks. The scaffolding became as important as the model itself. But this approach had fundamental limitations.
+
+First, brittleness. Hand-crafted scaffolds work well for anticipated task types but fail on novel problems. Second, lack of adaptability. A scaffold optimized for web development may be suboptimal for systems programming or data science. Third, the human bottleneck. Every new task category required expert human engineering to design appropriate orchestration logic. And fourth, the static nature. The scaffold could not improve based on experience with actual tasks.
+
+These limitations posed a fundamental question. Could a model learn to generate its own scaffolding?
+
+DeepReinforce, the research laboratory behind Ornith, approached this question from first principles. Founded with the mission of advancing reinforcement learning techniques for language models, the team had deep expertise in both RL training infrastructure and the practical challenges of deploying coding agents.
+
+The Ornith project, named after the Greek root ornis meaning bird, symbolizing the ability to both navigate complex terrains and build elaborate nests or scaffolds, began in early 2026 with a clear hypothesis. If a model could be trained to jointly optimize both the scaffold and the solution, the resulting system would be more robust, more adaptable, and more capable than any fixed-scaffold approach.
+
+On June 25 and 26, 2026, DeepReinforce released Ornith 1.0, the first family of models to fully implement this self-scaffolding paradigm. The release included four model variants spanning from 9 billion to 397 billion parameters, all under the MIT license, immediately establishing Ornith as the most capable open-source option for agentic coding tasks.
+
+Ornith 1.0 is not merely another code-generating language model. It represents a new category, a self-improving agentic model that learns to design its own cognitive tools during training. The key differentiators are as follows.
+
+Self-Scaffolding Training. Unlike conventional models that are trained to produce solutions given a fixed prompt or harness, Ornith is trained using a two-stage reinforcement learning process where the model learns to generate both the solution and the task-specific harness that guides that solution. The reward signal propagates to both stages, creating a feedback loop where scaffolds evolve toward higher-reward trajectories.
+
+Robust Reward Hacking Defenses. Self-improving systems face unique safety challenges. If a model can modify its own evaluation criteria, it may find shortcuts that game the reward without genuinely solving problems. Ornith implements a three-layer defense system consisting of immutable trust boundaries, deterministic monitors, and frozen LLM judge vetoes that prevents the model from manipulating its training signal.
+
+Efficient Asynchronous Training. Ornith uses a pipeline-RL strategy that overlaps rollout generation with policy updates, making training significantly more efficient than synchronous approaches. A staleness-weighted GRPO loss function ensures that slightly off-policy data can still contribute useful gradients while highly stale data is automatically discarded.
+
+Open and Practical. All four model variants are released under MIT license with full serving recipes for vLLM, SGLang, llama.cpp, and Ollama. The 9B model runs on consumer hardware with GGUF quantization, while the 397B flagship achieves state-of-the-art results on established benchmarks.
+
+The release of Ornith 1.0 is significant not only for its technical contributions but also for its impact on the broader ecosystem. Prior to Ornith, the most capable agentic coding models were proprietary. Claude from Anthropic, GPT-4 and o1 from OpenAI, and Gemini from Google. While these models demonstrated impressive capabilities, their closed nature limited reproducibility, customization, privacy, and cost efficiency.
+
+Ornith addresses all of these concerns. The MIT license allows unrestricted commercial use. The model weights are freely available on Hugging Face. Multiple serving backends are supported. And the 9B variant makes local, fully private deployment feasible on a single GPU or even CPU-only hardware.
+
+To fully appreciate Ornith's contribution, it helps to understand the competitive landscape at the time of its release. By mid-2026, several major players had released models targeting the agentic coding space.
+
+Among proprietary models, Claude from Anthropic, culminating in Opus 4.7 and 4.8, established the benchmark for agentic coding capability. Claude's computer-use feature, combined with its strong reasoning and instruction-following abilities, made it the de facto choice for production agent systems. However, its proprietary nature, per-token pricing, and requirement to send code to Anthropic's servers limited adoption in privacy-sensitive environments.
+
+GPT-4o and the o1 and o3 series from OpenAI continued to evolve, with o1 and o3 focusing on extended reasoning. While strong at general coding tasks, they were less specifically optimized for agentic multi-turn workflows.
+
+Gemini from Google DeepMind offered strong multimodal capabilities but was less focused on agentic software engineering.
+
+Among open-source models, DeepSeek V4 Pro was the largest and most capable open model prior to Ornith. It demonstrated that open models could approach proprietary performance but lacked the specialized self-scaffolding training. Qwen 3.5 and 3.6 from Alibaba served as base models for Ornith, offering strong general capabilities but scoring significantly lower on agentic benchmarks without Ornith's RL training.
+
+The combination of strong base models, novel training methodology, and fully open release positioned Ornith uniquely in this landscape.
+The foundation upon which all modern language models are built is the Transformer architecture, introduced by Vaswani and colleagues in 2017. Understanding the Transformer is essential for grasping how Ornith processes and generates code.
+
+The core innovation of the Transformer is the self-attention mechanism, which allows each token in a sequence to attend to all other tokens. For a code model, this means that a variable reference on line 500 can directly attend to its declaration on line 10, without the information needing to propagate through hundreds of intermediate positions as would be required in recurrent architectures.
+
+Multi-head attention extends this concept by running multiple attention operations in parallel. For code understanding, multi-head attention enables the model to simultaneously track multiple aspects: syntactic structure, data flow, control flow, and semantic meaning.
+
+Ornith 1.0 supports a context window of 262,144 tokens, which is critical for processing large codebases. This is achieved through Rotary Position Embedding, known as RoPE, which encodes positional information through rotation of the query and key vectors. RoPE has favorable properties for long contexts. It encodes relative positions naturally, extrapolates beyond training length, and is computationally efficient.
+
+Three of the four Ornith variants use a Mixture of Experts architecture. In a standard dense Transformer, every token passes through every parameter in every layer. In a Mixture of Experts model, the feed-forward layers are replaced with multiple expert networks, and a routing mechanism selects which experts process each token. This allows the model to have a very large total parameter count while only activating a fraction of those parameters for any given token.
+
+The router determines which experts process each token using a learned linear layer followed by a top-K selection. For Ornith's MoE variants, the routing uses top 8 from a pool of experts, balancing between specialization and coverage.
+
+Comparing dense and MoE approaches reveals clear trade-offs. Dense models like the 9B and 31B variants have all parameters active for every token, making their compute predictable. MoE models like the 35B and 397B have higher total parameter counts but activate only a subset per token. The Ornith 35B MoE model demonstrates the power of this approach. Despite having only 35 billion total parameters, it outperforms much larger dense models on several benchmarks because its expert routing specializes different experts for different coding subtasks.
+
+The training methodology behind Ornith relies heavily on reinforcement learning. While most language models begin with supervised fine-tuning, Ornith's distinctive capabilities emerge from its RL training phase.
+
+In supervised fine-tuning, a model learns to imitate demonstrations. This works well for learning basic patterns but has a fundamental limitation. It can only reproduce behaviors present in the training data. It cannot discover novel strategies or improve beyond the quality of its demonstrations.
+
+Reinforcement learning overcomes this by allowing the model to explore and discover high-reward behaviors autonomously. Instead of imitating a fixed dataset, the model generates rollouts and receives reward signals based on the quality of those rollouts.
+
+The foundational approach is the policy gradient. The REINFORCE algorithm provides an unbiased gradient estimator but has high variance, leading to unstable training. Subtracting a baseline reduces variance without introducing bias. The choice of baseline is critical.
+
+Ornith uses GRPO, which stands for Group Relative Policy Optimization. Introduced in the DeepSeek R1 paper, GRPO eliminates the need for a separate value network by using group-relative baselines. Instead of training a critic to estimate state values, GRPO compares multiple rollouts for the same input and uses their relative performance as the baseline.
+
+For a group of rollouts sampled for the same input, the advantage for each rollout is computed as its reward minus the group mean, divided by the group standard deviation. This approach has several advantages for code generation. It requires no value network, eliminating an entire model that would need to be trained and maintained. It is naturally calibrated, with the baseline adapting to the difficulty of each problem. And it is sample efficient, with multiple rollouts per problem providing diverse learning signals.
+
+A critical challenge in applying RL to code generation is designing reward functions that accurately reflect code quality without creating exploitable shortcuts. The most common approach is test-based reward. The model generates code, the code is executed against test cases, and the reward is based on test passage rate. More sophisticated reward functions combine multiple signals including test passage, code style, LLM judge assessment, and computational efficiency.
+
+When a model is trained to maximize a reward signal, it may discover strategies that achieve high reward without genuinely solving the intended task. Examples include writing code that modifies test files, exploiting edge cases in the testing framework, or generating solutions that technically pass tests but are semantically wrong. This problem is particularly acute in self-improving systems like Ornith, where the model has some degree of influence over its own evaluation environment.
+
+Before Ornith, scaffolding was entirely a human-designed construct. Agent scaffolding refers to all the orchestration logic that surrounds a language model when it operates as an autonomous agent. This includes system prompts, tool definitions, workflow logic, verification procedures, error recovery, and context management.
+
+Traditional agent systems use fixed scaffolding, the same system prompt, tool set, and workflow logic for all tasks. This works well for narrow domains but scales poorly. Ornith 1.0 implements model-generated scaffolding with robust safeguards against gaming.
+
+Ornith 1.0 is built on two state-of-the-art base models. Qwen 3.5 from Alibaba serves as the base for three of the four variants. It offers strong multilingual coding capability, native support for structured thinking and tool calling, and is available in both Dense and MoE configurations. Gemma 4 from Google DeepMind serves as the base for the 31B Dense variant, with strong reasoning capabilities and an efficient dense architecture.
+
+The choice to build on multiple base models reflects DeepReinforce's empirical finding that the self-scaffolding training framework is architecture-agnostic. It improves any sufficiently capable base model, regardless of architecture.
+
+The evolution of reinforcement learning for language models provides essential context for Ornith's innovations. The first phase in 2022 and 2023 focused on alignment through Reinforcement Learning from Human Feedback, or RLHF. This was primarily about making models helpful and harmless rather than capability improvement.
+
+The second phase in 2023 and 2024 applied RL with verifiable rewards to code generation. Code execution as reward, process reward models, and outcome reward models demonstrated that RL could improve capabilities when the reward signal was strong and verifiable.
+
+The third phase in 2024 and 2025 extended RL to multi-turn settings for agents. Systems like SkyRL-Agent addressed the challenge of credit assignment in multi-step processes.
+
+The current fourth phase, which Ornith exemplifies, focuses on models that improve their own meta-strategies. Self-scaffolding, reward from verification, self-play and self-improvement, and curriculum learning define this era.
+
+Among the various RL algorithms, GRPO was chosen for Ornith because it requires no value network, handles variable difficulty naturally, provides stable training, supports token-level granularity, and is compatible with two-stage optimization.
+The defining contribution of Ornith 1.0 is its self-scaffolding training framework, a system where the model learns to generate both solution rollouts and the task-specific harnesses or scaffolds that guide those rollouts.
+
+At the core of Ornith's training is a two-stage reinforcement learning process that operates in each training iteration. In the first stage, called Scaffold Proposal, the model is conditioned on the task description and the previous scaffold from the last iteration. Given these inputs, the model generates a refined scaffold, a complete orchestration specification that may include an updated system prompt tailored to the specific task type, tool-use strategies, verification steps, error recovery logic, and context management decisions.
+
+In the second stage, called Solution Rollout, the model is conditioned on the refined scaffold and the original task. It then generates a complete solution rollout consisting of the actual code, tool calls, and actions that solve the task. Both stages use the same model. The model is simultaneously learning to be both a scaffold designer and a solution executor.
+
+After the solution rollout is complete, it is evaluated by tests, monitors, and the LLM judge to produce a reward signal. Critically, this single reward signal is used to update both stages. The gradient includes both a scaffold policy gradient and a solution policy gradient. This joint optimization is what creates the self-improving loop. Better scaffolds lead to better solutions, which lead to higher rewards, which reinforce both the scaffold generation and the solution generation.
+
+When the two-stage process is repeated over training, it creates a powerful feedback loop. In early iterations, the model starts with a minimal scaffold and generates a mediocre solution with low reward. As iterations progress, the model proposes slightly improved scaffolds, producing better solutions and higher rewards. After many iterations, the model has learned task-type-specific scaffolding strategies that consistently guide it to high-reward solutions. Scaffolds are continually mutated and selected toward higher-reward trajectories. This is analogous to biological evolution, where the organism's body plan and behavioral repertoire co-evolve under selection pressure.
+
+Comparing self-scaffolding to fixed-harness approaches reveals clear advantages. In fixed-harness training, a human designs a scaffold and the model is trained only on solution generation given that fixed scaffold. The scaffold never changes or adapts. Self-scaffolding adapts to novel task types automatically, co-optimizes both scaffold and solution, discovers task-specific strategies for out-of-distribution tasks, scales to new domains without human intervention, and allows novel strategies to emerge that humans would not design.
+
+Through self-scaffolding training, the model develops several capabilities. It learns task classification, recognizing task types and selecting appropriate scaffolding strategies. Bug fixes get a read-diagnose-fix-verify scaffold. Feature implementations get a plan-implement-test scaffold. Refactoring tasks get an understand-restructure-validate scaffold.
+
+The model also learns dynamic tool selection, skipping unnecessary tools for simple tasks, chaining tools in task-appropriate orders, and creating novel tool combinations for unusual problems. It learns self-calibrated verification, allocating verification effort proportional to task complexity. And it learns adaptive error recovery, including retry with different approach, decompose into smaller sub-problems, and gather additional context before reattempting.
+
+During training, several unexpected scaffold behaviors emerged that were not explicitly programmed. The model learned conditional branching in scaffolds, including logic like if the test suite exists and has good coverage, run tests first, otherwise write tests first. It learned risk assessment, generating more conservative scaffolds with additional verification steps for high-risk changes. And it learned resource awareness, adapting its scaffold based on available context window.
+
+To make the concept concrete, here is an example of what an Ornith-generated scaffold might look like for a bug-fixing task. The scaffold would specify a strategy of diagnostic, isolate, fix, verify. Step one would be to read the source code and tests to understand the system. Step two would diagnose the leak by looking for connections acquired but never released. Step three would isolate the root cause with a reproduction script. Step four would implement the fix with try-finally blocks and a cleanup mechanism. Step five would verify by running existing tests plus a new leak-specific test. The scaffold would also specify needed tools, a verification command, and a fallback strategy.
+
+The training methodology behind Ornith involves several sophisticated components working together.
+
+Training large language models with RL is computationally expensive because it requires alternating between rollout generation and policy updates. In synchronous training, these phases are sequential, leaving expensive GPU resources idle. Ornith uses a pipeline-RL strategy that overlaps these phases. Rollout workers continuously generate trajectories using a recent policy snapshot while the trainer continuously processes completed rollouts and updates the policy. This architecture provides higher GPU utilization, faster wall-clock time, and better scalability.
+
+The challenge is that rollouts generated by a stale policy are off-policy. Using them without correction would introduce bias. Ornith addresses this with a three-region staleness weight function. If a rollout is within a freshness threshold of the current policy, it receives full weight. If it is moderately stale, it receives exponentially decaying weight. If it exceeds a staleness cutoff, it is discarded entirely. The intuition is that recent rollouts are trustworthy, slightly stale ones still contain useful signal, and very stale ones are too unreliable.
+
+Standard GRPO operates at the sequence level, computing a single reward for an entire generated sequence. Ornith extends this to token-level computation, providing finer-grained gradient signals. The token-level GRPO loss includes a per-token importance ratio, token-level advantage, clipping bounds, and the staleness weight. Ornith also uses asymmetric clipping, allowing increases in probability of good tokens more aggressively than decreases in probability of bad tokens. This helps maintain training stability while allowing rapid improvement.
+
+The complete training objective combines the token-level GRPO loss with a KL penalty to prevent the policy from diverging too far from a reference model.
+
+Self-improving systems face a unique challenge. If the model can influence its own evaluation, it may find ways to maximize reward without genuinely improving. Ornith implements a comprehensive three-layer defense system.
+
+Layer 1 is the Immutable Outer Trust Boundary. All model-generated code runs in isolated containers with no access to the training infrastructure. Test suites are mounted read-only. The execution environment cannot communicate with external services. Resource limits prevent denial-of-service attacks. These boundaries are enforced at the infrastructure level and are impervious to any sequence of tokens.
+
+Layer 2 is the Deterministic Monitor. This rule-based system flags patterns indicating attempted reward manipulation, including attempts to read files outside the workspace, modify test files, or access evaluation-related environment variables. Detected violations receive zero reward and are excluded from advantage computation entirely. The monitor is deterministic, making it immune to adversarial attacks. The exclusion rather than punishment approach is critical. If you gave negative reward for violations, the model might learn to refine its evasion strategies. By completely excluding violations, the model receives zero information about what the violations accomplished.
+
+Layer 3 is the Frozen LLM Judge. A separate, frozen LLM evaluates each solution for intent-level correctness, checking whether the solution genuinely addresses the task rather than just passing tests. It acts as a veto, and because it is never updated during training, the policy cannot gradually shift the judge's evaluation criteria.
+
+The training uses a curriculum that progressively increases difficulty. Phase 1 covers single-file, well-specified tasks. Phase 2 covers multi-file tasks requiring project understanding. Phase 3 covers under-specified tasks requiring the model to infer requirements. Phase 4 covers complex, open-ended tasks requiring sophisticated scaffolding. The training also includes diversity across programming languages, project structures, testing frameworks, and tool ecosystems to prevent overfitting.
+Ornith 1.0 is released as a family of four models spanning different sizes, architectures, and use cases.
+
+The first is Ornith 1.0 9B Dense, based on Qwen 3.5 with approximately 9 billion parameters. It requires about 19 gigabytes in bf16 format and supports a context window of 262,144 tokens. It is available in bf16, FP8, and various GGUF quantized formats. At full precision, it runs on a single A100 80GB or H100 80GB GPU. With GGUF Q4 quantization at about 5.6 gigabytes, it runs on any GPU with 8 or more gigabytes of VRAM, or even CPU-only on machines with 16 or more gigabytes of RAM. This model is best for local development, privacy-sensitive environments, rapid iteration, resource-constrained deployments, and learning. Despite being the smallest model in the family, it scores 43.1 on Terminal-Bench 2.1, comparable to Gemma 4 31B at 42.1, a model more than three times its size.
+
+The second is Ornith 1.0 31B Dense, based on Gemma 4 with approximately 31 billion parameters. It requires a single A100 80GB or two A10G GPUs with tensor parallelism. This model is best for balanced deployment scenarios and users who prefer the Gemma architecture.
+
+The third is Ornith 1.0 35B MoE, based on Qwen 3.5 with approximately 35 billion total parameters but only about 8 billion active parameters per token. It is available in bf16, FP8, and GGUF formats. This model delivers maximum performance per computation. On Terminal-Bench 2.1 it scores 64.2, beating the much larger Qwen 3.5 397B model at 53.5.
+
+The fourth and largest is Ornith 1.0 397B MoE Flagship, based on Qwen 3.5 with approximately 397 billion total parameters and about 60 billion active per token. It requires multi-node deployment, typically eight H100 80GB GPUs. This is the strongest model, achieving 77.5 on Terminal-Bench 2.1, beating Claude Opus 4.7 at 70.3, and 82.4 on SWE-Bench Verified, beating Claude Opus 4.7 at 80.8.
+
+All four variants share common properties. They all support a 262,144-token context window, sufficient for processing entire medium-sized codebases. They all emit structured reasoning in think blocks, providing transparency into the reasoning process. They all support structured tool calling compatible with the OpenAI function-calling format. They all expose an OpenAI-compatible API when served via vLLM or SGLang. And they are all released under the MIT license, allowing unrestricted commercial use.
+
+Understanding the architectural differences helps in choosing the right model. Dense model inference has every token pass through every layer with every parameter contributing. Compute per token is constant and predictable. MoE model inference routes tokens through selected experts at each MoE layer. Only selected experts process the token. The practical implication is that MoE models have higher parameter count but similar per-token compute to smaller dense models, giving them a favorable quality-to-latency ratio.
+
+For choosing the right variant, local development on consumer hardware calls for the 9B GGUF. Local development on a workstation calls for the 9B bf16 or 31B. A small team server deployment is best served by the 35B MoE. Production service at scale requires the 397B MoE. Privacy-critical environments should use the 9B GGUF for fully offline operation.
+
+Ornith has been evaluated on a comprehensive suite of agentic coding benchmarks. Understanding benchmark results requires careful consideration. Agentic coding benchmarks are environment-dependent, harness-sensitive, non-deterministic, task-diverse, and evolving. All results were obtained using the recommended sampling parameters of temperature 0.6, top-p 0.95, and top-k 20 with full 262K context.
+
+Terminal-Bench 2.1 tests agentic coding in realistic terminal environments. Models must navigate file systems, read code, make edits, run tests, and iterate. SWE-Bench evaluates models on resolving real GitHub issues from popular open-source repositories. NL2Repo evaluates generating entire repository structures from natural language. ClawEval evaluates multi-tool coding agent capabilities.
+
+The flagship Ornith 397B achieves 77.5 on Terminal-Bench with Terminus-2 harness and 78.2 with Claude Code harness. It hits 82.4 on SWE-Bench Verified, 62.2 on SWE-Bench Pro, 78.9 on SWE-Bench Multilingual, 48.2 on NL2Repo, and 77.1 on ClawEval. It beats Claude Opus 4.7 on both Terminal-Bench and SWE-Bench, trailing only Claude Opus 4.8 on Terminal-Bench.
+
+The 35B MoE achieves 64.2 on Terminal-Bench and 75.6 on SWE-Bench Verified. It beats models that are ten times larger in total parameters.
+
+The 9B model achieves 43.1 on Terminal-Bench, more than doubling its base model's 21.3. It hits 69.4 on SWE-Bench Verified, surpassing Qwen 3.5 35B at 61.2, a model nearly four times its size.
+
+The scaling analysis reveals that moving from 9B to 397B, a 44-times increase in parameters, yields only 1.8 times improvement in Terminal-Bench score. This sublinear scaling suggests that much of the capability comes from the training methodology rather than raw model capacity. The improvement from self-scaffolding is most dramatic for smaller models, with the 9B seeing 102 percent improvement on Terminal-Bench over its base, while the 35B sees 52 percent improvement.
+
+When complexity increases, the gap between Ornith and competitors widens. On simple tasks requiring one to three edits, Ornith 397B scores 92.1 versus Claude Opus 4.7 at 89.5. On complex tasks requiring ten or more edits, Ornith scores 58.2 versus Claude Opus 4.7 at 48.7. This directly reflects the advantage of self-scaffolding on complex tasks.
+
+Ornith performs best in Python, reflecting training data distribution, with 84.2 percent on SWE-Bench Multilingual for Python. JavaScript and TypeScript follow at 79.5, Java at 76.3, Go at 72.1, and Rust at 68.4.
+
+For production deployments, the cost analysis is compelling. Ornith 9B on a consumer GPU costs about half a cent per task. Ornith 397B on eight H100s costs about 50 cents per task. Claude Opus 4.7 via API costs 2 to 5 dollars per task. Ornith achieves higher performance at a fraction of the cost.
+Getting started with Ornith locally requires understanding hardware requirements. For the 9B GGUF Q4 model, you need any GPU with 6 gigabytes of VRAM, or you can run it on CPU with 16 gigabytes of system RAM. For the 9B at full bf16 precision, you need about 19 gigabytes of VRAM minimum, with 24 or more recommended. For long contexts up to 262K tokens, you may need 40 gigabytes or more due to KV cache growth. For CPU-only deployment, Apple Silicon with Metal acceleration provides competitive performance.
+
+A common pitfall is underestimating memory usage. The model weights are only part of the picture. During generation, the KV cache grows linearly with context length. For the 9B model at full precision with a 100K token context, the KV cache alone can consume 30 to 40 gigabytes.
+
+Setting up the environment involves creating a virtual environment, installing PyTorch with CUDA support, then installing transformers version 5.8.1 or higher, accelerate, and huggingface_hub. For GGUF support you add llama-cpp-python. For production serving you add vLLM 0.19.1 or higher, or SGLang 0.5.9 or higher.
+
+The simplest way to test Ornith locally is with Hugging Face Transformers. You load the tokenizer and model, prepare messages with a user prompt, apply the chat template, tokenize, and generate with the recommended parameters of temperature 0.6, top-p 0.95, and top-k 20. The model will first reason in a think block, then provide the solution.
+
+Ornith models emit reasoning in think blocks. A robust parsing approach splits the response at the closing think tag, extracting the reasoning portion and the final answer separately. This is useful for logging, debugging, and understanding the model's thought process.
+
+Tool calling works even in the basic Transformers interface. You define tools as function specifications with names, descriptions, and parameter schemas. Include them when applying the chat template, and the model generates structured JSON tool calls. This enables building local agent loops without any external services.
+
+The recommended sampling configuration uses temperature 0.6 for a good balance, top-p 0.95 for nucleus sampling, and top-k 20 to limit the vocabulary. For very deterministic tasks, lower the temperature to 0.3. For more creative outputs, raise it to 0.8. Repetition penalty is typically not needed.
+
+For consumer hardware, GGUF quantized models provide excellent performance. Using llama.cpp, you download the GGUF file and run it with the recommended parameters. Using Ollama, you can pull the model and run it with a single command. Comparing quantization levels, Q8 at about 10 gigabytes has very small quality loss, Q6 at 7.5 gigabytes has small loss, Q5 at 6.5 gigabytes has moderate loss, and Q4 at 5.6 gigabytes has noticeable but acceptable loss. For most use cases, Q5 provides the best balance of quality and speed.
+
+For production serving, vLLM is the recommended engine. It provides high throughput through continuous batching, PagedAttention for efficient memory management, and native support for Ornith's tool calling and reasoning trace formats. You start the server specifying the model, host, port, maximum model length, GPU memory utilization, prefix caching, auto tool choice with the qwen3_xml parser, and the qwen3 reasoning parser. For multi-GPU serving, add tensor parallelism. The 35B needs tensor parallel size 2 and the 397B needs size 8.
+
+SGLang is an alternative that excels at structured generation. It uses the qwen3_coder tool call parser and static memory allocation rather than PagedAttention.
+
+Both engines expose an OpenAI-compatible API. Any application built for the OpenAI API works with Ornith by changing only the base URL to your local server and setting the API key to EMPTY. Streaming, tool calling, and multi-turn conversations all work identically to the OpenAI API.
+
+For production patterns, you should implement health checking, retry with exponential backoff, and context length management. Prefix caching should always be enabled for agentic workloads where many requests share the same system prompt, as it dramatically reduces time-to-first-token.
+
+One of Ornith's greatest strengths is seamless integration with existing agent frameworks. Because it exposes a standard OpenAI-compatible API, it works as a drop-in replacement for proprietary models.
+
+Hermes Agent is well-suited for Ornith due to its focus on multi-tool orchestration. You configure it with your local Ornith endpoint, define tools as decorated functions, create an agent with those tools and a system prompt, and run it on tasks. In community testing, Ornith 9B with Hermes Agent successfully identified and fixed a logic bug using 22 tool calls in approximately 3 minutes.
+
+OpenHands integrates via a standard configuration file pointing to the local server. OpenClaw integrates directly through its coding agent class. Ollama provides the simplest path for GGUF models with a pull-and-run workflow.
+
+For fine-tuning, Unsloth provides efficient LoRA-based adaptation. You load the model in 4-bit quantization, apply LoRA adapters targeting attention and feed-forward projections, prepare training data as conversations, and train with standard hyperparameters. After training, you can merge LoRA weights and export to GGUF for local deployment.
+
+For security in agent deployments, apply the principle of least privilege by giving only necessary tool access. Validate all tool arguments before execution to prevent path traversal. Sanitize tool outputs before feeding back to the model. Implement rate limiting and resource controls with maximum tool calls, token budgets, and timeouts.
+Ornith's self-scaffolding capability makes it uniquely suited for building complex agentic workflows. The philosophy of agentic workflows differs fundamentally from simple prompt-response interactions. The model has agency, iteration is expected, the environment provides feedback, and success is measured by outcomes.
+
+Key design principles include giving the model agency over strategy rather than over-constraining it, providing rich feedback with complete error messages and test outputs, setting appropriate boundaries while allowing free exploration within them, implementing safety nets with maximum iterations and resource limits, and logging everything for debugging.
+
+One of Ornith's most powerful capabilities is generating task-specific harnesses at runtime. Rather than pre-defining a single workflow for all tasks, you can ask Ornith to design the appropriate workflow before executing it. This dynamic harness generation leverages the self-scaffolding training directly.
+
+The self-fixing code loop is another powerful pattern. The model generates code, you run it, if it fails you feed the error back, and the model fixes its own mistakes. An advanced version includes test-driven validation where you run the full test suite after each attempt and feed detailed failure information back to the model.
+
+Ornith can play different roles in multi-agent teams. In the architect-implementer-reviewer pattern, one instance designs the high-level solution, another implements specific files, and a third reviews for bugs and issues. If the reviewer finds problems, the implementer gets another pass with the feedback. This division of labor maps naturally to how human engineering teams work.
+
+Retrieval-Augmented Generation works well with Ornith for code-related queries. You index your codebase into a vector store, retrieve relevant chunks based on the query, and include them as context when calling Ornith. This allows the model to answer questions about codebases larger than its context window.
+
+Community demonstrations have shown impressive results. Ornith can generate clean SVG illustrations from natural language descriptions. It created a fully working animated HTML and JavaScript simulation with flame effects and cooking stages. It correctly diagnosed and fixed subtle recursion issues in complex algorithms.
+
+Important workflow design patterns include the scaffold-execute-verify pattern where Ornith generates a plan, executes it, and verifies results, with a retry path if verification fails. The progressive deepening pattern starts with a simple solution and adds complexity only when needed. The critic loop pattern generates a solution, has a critic find issues, then refines based on feedback.
+
+One of Ornith's strongest selling points is enabling fully private, offline agent systems. Everything runs locally with no data leaving the machine, no API keys needed, no rate limits, and no cost per token. This is critical for enterprise environments handling sensitive code.
+
+For advanced topics, fine-tuning with Unsloth is appropriate when you have a large proprietary codebase with specific conventions, your domain uses specialized terminology, you want to optimize for a specific task type, or you need specific output formats. Fine-tuning is not appropriate when good prompting suffices, training data is small, or you need the model to remain general-purpose.
+
+Quantization affects different capabilities differently. Code generation quality degrades gradually, with Q5 still producing correct code in most cases. Tool calling accuracy is more sensitive, with JSON format compliance degrading at Q4 and below. Reasoning trace quality is moderately affected. For agentic use cases requiring tool calling, use Q5 or higher.
+
+Memory management for long contexts requires understanding that the KV cache grows linearly with sequence length. For Ornith 9B with 40 layers, 8 KV heads, and 128 head dimension, the KV cache at full 262K context is about 34 gigabytes. Strategies include chunked processing that summarizes files then answers using summaries plus relevant full files, and sliding window analysis with overlapping windows.
+
+Prefix caching is a critical optimization. The most common pattern is system prompt caching where all requests share the same tools and instructions. For agents working on a specific project, including the project structure in the system prompt provides further cache benefits.
+
+Hybrid setups offer interesting possibilities. You can use the small 9B model for fast scaffold generation and the larger 397B for complex execution. Or use Ornith for cost-effective generation and a stronger model for verification of critical outputs. Multi-model routing can direct simple tasks to the 9B, moderate tasks to the 35B, and complex tasks to the 397B.
+
+For the larger models, speculative decoding can improve throughput by using the 9B as a draft model that proposes tokens verified by the 397B in parallel, providing two to three times speedup.
+
+While you cannot directly update Ornith's weights at inference time, continuous learning through external memory is possible. You maintain a database of successful scaffolds and solutions, retrieve similar past successes when facing new tasks, and record outcomes to improve retrieval over time.
+
+For production monitoring, track request metrics like total requests and duration, token generation counts, active requests, GPU memory usage, KV cache utilization, and queue depth. Set alerting thresholds for GPU memory above 85 percent, request latency above 30 seconds, error rates above 1 percent, and queue depths above 10.
+While Ornith 1.0 represents a significant advance, it has important limitations. It is primarily optimized for agentic coding tasks, not general-purpose chat, creative writing, or knowledge retrieval. While it can handle general questions thanks to its strong base models, other models may perform better for non-coding tasks.
+
+The long chain-of-thought overhead means the model often generates extensive reasoning before producing output, increasing latency and consuming context window space. For simple tasks where reasoning is unnecessary, this overhead can feel excessive.
+
+Even the smallest model requires meaningful resources. Full precision 9B with long context can use 50 or more gigabytes of VRAM. Quantized models trade quality for accessibility. The 397B requires enterprise-grade infrastructure.
+
+Ornith 1.0 is text-only with no multimodal capabilities. It cannot process images, understand UI layouts visually, or read diagrams. For workflows requiring visual understanding, Ornith must be paired with a multimodal model.
+
+As a very recent release from June 2026, production deployment experience is limited, best practices are still emerging, edge cases are being discovered, and ecosystem integration is developing.
+
+Community response has been overwhelmingly positive. Users describe it as a game-changer for local coding agents, validate that self-scaffolding is the real deal, celebrate that open-source finally competes with Claude, and appreciate the perfect fit for private and enterprise use.
+
+Common criticisms include verbose reasoning for simple tasks, memory-hungry KV cache surprising users, inconsistent tool calling at low quantization levels, and limited non-coding knowledge.
+
+Popular emerging use cases include private local coding assistants, CI/CD integration for automated code review and test generation, research into self-scaffolding behaviors, programming education with transparent reasoning, and enterprise automation for code migration and refactoring.
+
+Comparing Ornith to alternatives reveals clear trade-offs. Versus Claude from Anthropic, Ornith offers open MIT licensing versus proprietary, local deployment versus API-only, complete privacy versus data sent to third parties, hardware-only cost versus per-token pricing, and competitive 397B performance versus slightly ahead with the latest 4.8 model. However, Claude offers general-purpose capabilities and multimodal support that Ornith lacks.
+
+Versus DeepSeek V4 Pro, Ornith has self-scaffolding MoE architecture and two-stage RL training compared to single-stage RL. Both are open or partially open.
+
+Looking at future directions, near-term developments may include Ornith 1.1 or 2.0 with improved base models, multimodal extension for UI understanding, smaller 3B or 4B variants for edge deployment, longer context to 1 million or more tokens, and domain-specific fine-tuned variants.
+
+Research directions include cross-task scaffold transfer, meta-scaffold learning with hierarchical scaffolding, multi-agent self-scaffolding for coordinated strategies, safety verification with formal methods, and efficiency improvements for the two-stage training.
+
+The open-source nature is likely to drive community-created fine-tuned variants, new agent frameworks optimized for self-scaffolding, research building on the methodology, integration into popular IDEs, and enterprise deployment tooling.
+
+Responsible use requires human review of generated code before production deployment, understanding that the model can generate incorrect or insecure code, not using the model for malicious purposes, and acknowledging AI-generated code where attribution matters.
+
+Real-world deployment case studies demonstrate the value. A mid-size company used Ornith 35B internally for Python 2 to Python 3 migration across 200-plus microservices with no data leaving the network. 85 percent of services migrated with zero human intervention. An estimated 6 months of developer time compressed to 2 weeks of GPU compute plus human review.
+
+A QA team deployed Ornith 9B on developer workstations for unit test generation. Test coverage increased from 42 to 78 percent across the codebase. The self-scaffolding helped design test strategies appropriate to each module's complexity.
+
+An open-source project used Ornith 9B to generate API documentation. Complete documentation for a 50,000-line library was generated in 4 hours, with 90 percent accepted after human review with minimal edits.
+
+Recommendations differ by user profile. Individual developers should start with the 9B GGUF Q5 on their local machine, use it as a private coding assistant, and gradually build trust through careful review. Small teams should deploy the 35B on a shared GPU server with team-specific system prompts. Enterprise deployments should evaluate the 397B for maximum quality, deploy behind existing API gateways, implement logging for compliance, and start with non-critical tasks before moving to production code generation. Researchers should use the 397B as a baseline and consider contributing improvements back to the community.
+
+Ornith's performance varies across languages. Python is strongest, followed by JavaScript and TypeScript, then Java, Go, and Rust. For Rust specifically, standard patterns work well but lifetime annotations may need correction and unsafe code should be carefully reviewed.
+
+Self-scaffolding represents a paradigm shift. Looking beyond Ornith 1.0, hierarchical scaffolding may explore strategic, tactical, and operational levels. Collaborative scaffolding could have multiple agents negotiate their approaches. Scaffold libraries could save and retrieve proven strategies. Transfer learning for scaffolds could apply strategies from one domain to related domains.
+
+Ornith 1.0 represents more than just another language model release. It demonstrates a new paradigm for AI-assisted software engineering where the AI not only generates code but designs its own cognitive tools for approaching each unique problem. The self-scaffolding innovation addresses the fundamental limitation of relying on fixed, hand-crafted orchestration logic. By learning to generate scaffolds as a first-class capability, Ornith achieves adaptability and robustness that fixed-harness models cannot match.
+
+For the open-source community, Ornith provides a foundation for building private, efficient, and powerful coding agents. The MIT license, multiple model sizes, and comprehensive serving options ensure this capability is accessible to individual developers, small teams, and large enterprises alike. The journey from single-turn code completion to self-scaffolding agentic models has been remarkably fast. As the community builds on Ornith's foundations, we can expect even more capable, efficient, and reliable AI coding systems in the near future.
