@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="stage1Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8eaf6"/>
+      <stop offset="100%" style="stop-color:#c5cae9"/>
+    </linearGradient>
+    <linearGradient id="stage2Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e3f2fd"/>
+      <stop offset="100%" style="stop-color:#90caf9"/>
+    </linearGradient>
+    <linearGradient id="rewardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8f5e9"/>
+      <stop offset="100%" style="stop-color:#a5d6a7"/>
+    </linearGradient>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <path d="M 0 0 L 10 3.5 L 0 7 Z" fill="#1565c0"/>
+    </marker>
+    <marker id="arrowGreen2" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <path d="M 0 0 L 10 3.5 L 0 7 Z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <path d="M 0 0 L 10 3.5 L 0 7 Z" fill="#6a1b9a"/>
+    </marker>
+    <filter id="shadowSm">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="860" height="600" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="860" height="55" fill="#1a237e" rx="8"/>
+  <rect x="0" y="28" width="860" height="27" fill="#1a237e"/>
+  <text x="430" y="36" text-anchor="middle" fill="white" font-size="20" font-weight="bold">Self-Scaffolding Two-Stage RL Training Loop</text>
+
+  <!-- Input -->
+  <rect x="330" y="75" width="200" height="45" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="2" filter="url(#shadowSm)"/>
+  <text x="430" y="100" text-anchor="middle" fill="#f57f17" font-size="13" font-weight="bold">Task + Previous Scaffold</text>
+  <text x="430" y="115" text-anchor="middle" fill="#ff8f00" font-size="10">Input to Stage 1</text>
+
+  <!-- Arrow down to Stage 1 -->
+  <path d="M 430 120 L 430 145" stroke="#1565c0" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage 1: Scaffold Proposal -->
+  <rect x="180" y="150" width="500" height="110" rx="12" fill="url(#stage1Grad)" stroke="#3949ab" stroke-width="2" filter="url(#shadowSm)"/>
+  <text x="430" y="178" text-anchor="middle" fill="#1a237e" font-size="16" font-weight="bold">Stage 1: Scaffold Proposal</text>
+  <text x="430" y="200" text-anchor="middle" fill="#283593" font-size="12">Model generates an improved task-specific harness/orchestration scaffold</text>
+  <text x="430" y="220" text-anchor="middle" fill="#3949ab" font-size="11" font-style="italic">Conditioned on: task description + previous scaffold iteration</text>
+  <text x="430" y="245" text-anchor="middle" fill="#5c6bc0" font-size="11">Output: Refined scaffold (prompts, tool configs, verification logic)</text>
+
+  <!-- Arrow from Stage 1 to Stage 2 -->
+  <path d="M 430 260 L 430 300" stroke="#1565c0" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+  <text x="445" y="283" fill="#1565c0" font-size="10" font-weight="600">scaffold</text>
+
+  <!-- Stage 2: Solution Rollout -->
+  <rect x="180" y="305" width="500" height="110" rx="12" fill="url(#stage2Grad)" stroke="#1565c0" stroke-width="2" filter="url(#shadowSm)"/>
+  <text x="430" y="333" text-anchor="middle" fill="#0d47a1" font-size="16" font-weight="bold">Stage 2: Solution Rollout</text>
+  <text x="430" y="355" text-anchor="middle" fill="#1565c0" font-size="12">Model generates a solution to the original task using the proposed scaffold</text>
+  <text x="430" y="375" text-anchor="middle" fill="#1976d2" font-size="11" font-style="italic">Conditioned on: refined scaffold + original task</text>
+  <text x="430" y="400" text-anchor="middle" fill="#42a5f5" font-size="11">Output: Complete solution rollout (code, tool calls, actions)</text>
+
+  <!-- Arrow from Stage 2 to Reward -->
+  <path d="M 430 415 L 430 455" stroke="#2e7d32" stroke-width="2" fill="none" marker-end="url(#arrowGreen2)"/>
+
+  <!-- Reward Evaluation -->
+  <rect x="250" y="460" width="360" height="70" rx="12" fill="url(#rewardGrad)" stroke="#2e7d32" stroke-width="2" filter="url(#shadowSm)"/>
+  <text x="430" y="488" text-anchor="middle" fill="#1b5e20" font-size="15" font-weight="bold">Reward Evaluation</text>
+  <text x="430" y="510" text-anchor="middle" fill="#2e7d32" font-size="11">Tests pass? Deterministic monitor OK? LLM judge approves?</text>
+  <text x="430" y="524" text-anchor="middle" fill="#388e3c" font-size="10">R = f(solution_correctness, scaffold_quality)</text>
+
+  <!-- Feedback arrows back to both stages -->
+  <!-- Left feedback arrow to Stage 1 -->
+  <path d="M 250 490 C 100 490, 100 210, 180 210" stroke="#6a1b9a" stroke-width="2.5" stroke-dasharray="6,3" fill="none" marker-end="url(#arrowPurple)"/>
+  <text x="70" y="350" fill="#6a1b9a" font-size="11" font-weight="bold" transform="rotate(-90, 70, 350)">Reward updates scaffold policy</text>
+
+  <!-- Right feedback arrow to Stage 2 -->
+  <path d="M 610 490 C 760 490, 760 360, 680 360" stroke="#6a1b9a" stroke-width="2.5" stroke-dasharray="6,3" fill="none" marker-end="url(#arrowPurple)"/>
+  <text x="790" y="420" fill="#6a1b9a" font-size="11" font-weight="bold" transform="rotate(-90, 790, 420)">Reward updates solution policy</text>
+
+  <!-- Iteration indicator -->
+  <rect x="30" y="540" width="800" height="45" rx="8" fill="#ede7f6" stroke="#7e57c2" stroke-width="1.5"/>
+  <text x="430" y="560" text-anchor="middle" fill="#4a148c" font-size="12" font-weight="bold">Repeated Over Training: Scaffolds are continually mutated and selected toward higher-reward trajectories</text>
+  <text x="430" y="577" text-anchor="middle" fill="#6a1b9a" font-size="11">This creates a feedback loop where the model becomes better at BOTH creating scaffolds AND solving tasks</text>
+
+  <!-- Key insight callout -->
+  <rect x="690" y="75" width="150" height="60" rx="6" fill="#fff3e0" stroke="#ff6f00" stroke-width="1.5"/>
+  <text x="765" y="95" text-anchor="middle" fill="#e65100" font-size="10" font-weight="bold">KEY INNOVATION</text>
+  <text x="765" y="112" text-anchor="middle" fill="#bf360c" font-size="9">Single reward signal</text>
+  <text x="765" y="125" text-anchor="middle" fill="#bf360c" font-size="9">updates BOTH stages</text>
+</svg>

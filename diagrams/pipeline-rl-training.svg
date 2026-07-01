@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <filter id="sh">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#1565c0"/>
+    </marker>
+    <marker id="arrR" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="500" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="900" height="55" fill="#0d47a1" rx="8"/>
+  <rect x="0" y="28" width="900" height="27" fill="#0d47a1"/>
+  <text x="450" y="36" text-anchor="middle" fill="white" font-size="20" font-weight="bold">Asynchronous Pipeline-RL Training with Staleness Weighting</text>
+
+  <!-- Timeline axis -->
+  <line x1="80" y1="100" x2="830" y2="100" stroke="#455a64" stroke-width="1.5"/>
+  <text x="450" y="90" text-anchor="middle" fill="#263238" font-size="12" font-weight="600">TRAINING TIMELINE</text>
+
+  <!-- Rollout Workers -->
+  <rect x="60" y="115" width="780" height="80" rx="8" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="90" y="135" fill="#0d47a1" font-size="12" font-weight="bold">Rollout Workers (Parallel)</text>
+
+  <!-- Rollout blocks -->
+  <rect x="100" y="145" width="100" height="35" rx="4" fill="#bbdefb" stroke="#1976d2" stroke-width="1"/>
+  <text x="150" y="166" text-anchor="middle" fill="#0d47a1" font-size="10">Rollout t=0</text>
+  <rect x="220" y="145" width="100" height="35" rx="4" fill="#bbdefb" stroke="#1976d2" stroke-width="1"/>
+  <text x="270" y="166" text-anchor="middle" fill="#0d47a1" font-size="10">Rollout t=1</text>
+  <rect x="340" y="145" width="100" height="35" rx="4" fill="#bbdefb" stroke="#1976d2" stroke-width="1"/>
+  <text x="390" y="166" text-anchor="middle" fill="#0d47a1" font-size="10">Rollout t=2</text>
+  <rect x="460" y="145" width="100" height="35" rx="4" fill="#90caf9" stroke="#1976d2" stroke-width="1"/>
+  <text x="510" y="166" text-anchor="middle" fill="#0d47a1" font-size="10">Rollout t=3</text>
+  <rect x="580" y="145" width="100" height="35" rx="4" fill="#64b5f6" stroke="#1976d2" stroke-width="1"/>
+  <text x="630" y="166" text-anchor="middle" fill="#0d47a1" font-size="10">Rollout t=4</text>
+  <rect x="700" y="145" width="100" height="35" rx="4" fill="#42a5f5" stroke="#1976d2" stroke-width="1"/>
+  <text x="750" y="166" text-anchor="middle" fill="white" font-size="10">Rollout t=5</text>
+
+  <!-- Trainer -->
+  <rect x="60" y="215" width="780" height="80" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="90" y="235" fill="#e65100" font-size="12" font-weight="bold">Trainer (Policy Update)</text>
+
+  <!-- Training blocks (offset from rollouts to show async) -->
+  <rect x="180" y="245" width="120" height="35" rx="4" fill="#ffe0b2" stroke="#e65100" stroke-width="1"/>
+  <text x="240" y="266" text-anchor="middle" fill="#bf360c" font-size="10">Update (t=0,1)</text>
+  <rect x="360" y="245" width="120" height="35" rx="4" fill="#ffcc80" stroke="#e65100" stroke-width="1"/>
+  <text x="420" y="266" text-anchor="middle" fill="#bf360c" font-size="10">Update (t=2)</text>
+  <rect x="540" y="245" width="120" height="35" rx="4" fill="#ffb74d" stroke="#e65100" stroke-width="1"/>
+  <text x="600" y="266" text-anchor="middle" fill="#bf360c" font-size="10">Update (t=3,4)</text>
+  <rect x="720" y="245" width="100" height="35" rx="4" fill="#ffa726" stroke="#e65100" stroke-width="1"/>
+  <text x="770" y="266" text-anchor="middle" fill="white" font-size="10">Update (t=5)</text>
+
+  <!-- Staleness indicator -->
+  <path d="M 630 180 L 600 245" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4,2" fill="none" marker-end="url(#arrR)"/>
+  <text x="640" y="215" fill="#c62828" font-size="9" font-weight="600">d_t = 2 (stale)</text>
+
+  <path d="M 750 180 L 770 245" stroke="#2e7d32" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <text x="785" y="218" fill="#2e7d32" font-size="9" font-weight="600">d_t = 0 (fresh)</text>
+
+  <!-- Staleness Weight Formula -->
+  <rect x="60" y="315" width="380" height="160" rx="10" fill="white" stroke="#5e35b1" stroke-width="2" filter="url(#sh)"/>
+  <text x="250" y="340" text-anchor="middle" fill="#4a148c" font-size="14" font-weight="bold">Staleness Weight w(d_t)</text>
+
+  <text x="80" y="370" fill="#37474f" font-size="12">w(d_t) =</text>
+  <text x="155" y="370" fill="#2e7d32" font-size="12" font-weight="bold">1</text>
+  <text x="250" y="370" fill="#546e7a" font-size="11">if d_t &lt;= K1</text>
+
+  <text x="155" y="400" fill="#e65100" font-size="12" font-weight="bold">exp(-lambda * (d_t - K1))</text>
+  <text x="368" y="400" fill="#546e7a" font-size="11">if K1 &lt; d_t &lt;= K2</text>
+
+  <text x="155" y="430" fill="#c62828" font-size="12" font-weight="bold">0</text>
+  <text x="250" y="430" fill="#546e7a" font-size="11">if d_t &gt; K2</text>
+
+  <text x="250" y="462" text-anchor="middle" fill="#455a64" font-size="10">d_t = staleness (# policy updates since rollout was generated)</text>
+
+  <!-- Visual weight decay graph -->
+  <rect x="470" y="315" width="370" height="160" rx="10" fill="white" stroke="#5e35b1" stroke-width="2" filter="url(#sh)"/>
+  <text x="655" y="340" text-anchor="middle" fill="#4a148c" font-size="14" font-weight="bold">Weight Decay Visualization</text>
+
+  <!-- Axes -->
+  <line x1="510" y1="440" x2="800" y2="440" stroke="#455a64" stroke-width="1.5"/>
+  <line x1="510" y1="360" x2="510" y2="440" stroke="#455a64" stroke-width="1.5"/>
+  <text x="655" y="462" text-anchor="middle" fill="#455a64" font-size="10">Staleness d_t</text>
+  <text x="497" y="400" text-anchor="middle" fill="#455a64" font-size="10" transform="rotate(-90, 497, 400)">w(d_t)</text>
+
+  <!-- Weight = 1 region -->
+  <line x1="510" y1="370" x2="590" y2="370" stroke="#2e7d32" stroke-width="3"/>
+  <text x="550" y="362" text-anchor="middle" fill="#2e7d32" font-size="9">w=1</text>
+
+  <!-- Exponential decay region -->
+  <path d="M 590 370 Q 650 375 690 410 Q 710 425 730 438" stroke="#e65100" stroke-width="3" fill="none"/>
+
+  <!-- Zero region -->
+  <line x1="730" y1="440" x2="795" y2="440" stroke="#c62828" stroke-width="3"/>
+  <text x="762" y="432" text-anchor="middle" fill="#c62828" font-size="9">w=0</text>
+
+  <!-- K1 and K2 markers -->
+  <line x1="590" y1="435" x2="590" y2="445" stroke="#455a64" stroke-width="1"/>
+  <text x="590" y="456" text-anchor="middle" fill="#455a64" font-size="9">K1</text>
+  <line x1="730" y1="435" x2="730" y2="445" stroke="#455a64" stroke-width="1"/>
+  <text x="730" y="456" text-anchor="middle" fill="#455a64" font-size="9">K2</text>
+</svg>

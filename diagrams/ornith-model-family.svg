@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1a237e"/>
+      <stop offset="100%" style="stop-color:#283593"/>
+    </linearGradient>
+    <linearGradient id="denseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e3f2fd"/>
+      <stop offset="100%" style="stop-color:#bbdefb"/>
+    </linearGradient>
+    <linearGradient id="moeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fce4ec"/>
+      <stop offset="100%" style="stop-color:#f8bbd0"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="520" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="900" height="60" fill="url(#headerGrad)" rx="8"/>
+  <rect x="0" y="30" width="900" height="30" fill="url(#headerGrad)"/>
+  <text x="450" y="38" text-anchor="middle" fill="white" font-size="22" font-weight="bold">Ornith-1.0 Model Family</text>
+
+  <!-- Base Models Section -->
+  <text x="450" y="95" text-anchor="middle" fill="#37474f" font-size="14" font-weight="600">BASE MODELS</text>
+
+  <!-- Qwen 3.5 Base -->
+  <rect x="80" y="110" width="200" height="50" rx="8" fill="#fff3e0" stroke="#ff9800" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="180" y="135" text-anchor="middle" fill="#e65100" font-size="13" font-weight="bold">Qwen 3.5</text>
+  <text x="180" y="152" text-anchor="middle" fill="#bf360c" font-size="11">9B, 35B MoE, 397B MoE</text>
+
+  <!-- Gemma 4 Base -->
+  <rect x="620" y="110" width="200" height="50" rx="8" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="720" y="135" text-anchor="middle" fill="#1b5e20" font-size="13" font-weight="bold">Gemma 4</text>
+  <text x="720" y="152" text-anchor="middle" fill="#2e7d32" font-size="11">31B Dense</text>
+
+  <!-- Arrows from base models -->
+  <path d="M 130 160 L 130 200" stroke="#ff9800" stroke-width="1.5" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 180 160 L 350 200" stroke="#ff9800" stroke-width="1.5" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 230 160 L 570 200" stroke="#ff9800" stroke-width="1.5" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 720 160 L 720 200" stroke="#4caf50" stroke-width="1.5" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <defs>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#ff9800"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#4caf50"/>
+    </marker>
+  </defs>
+
+  <!-- Dense Models Section -->
+  <text x="225" y="195" text-anchor="middle" fill="#1565c0" font-size="12" font-weight="600">DENSE ARCHITECTURE</text>
+
+  <!-- 9B Dense -->
+  <rect x="40" y="205" width="180" height="120" rx="10" fill="url(#denseGrad)" stroke="#1565c0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="130" y="232" text-anchor="middle" fill="#0d47a1" font-size="15" font-weight="bold">Ornith-1.0-9B</text>
+  <text x="130" y="252" text-anchor="middle" fill="#1565c0" font-size="11">Dense - 9 Billion Parameters</text>
+  <line x1="60" y1="262" x2="200" y2="262" stroke="#90caf9" stroke-width="1"/>
+  <text x="130" y="280" text-anchor="middle" fill="#37474f" font-size="10">~19 GB (bf16)</text>
+  <text x="130" y="296" text-anchor="middle" fill="#37474f" font-size="10">bf16, FP8, GGUF</text>
+  <text x="130" y="312" text-anchor="middle" fill="#37474f" font-size="10">Single GPU (80GB)</text>
+
+  <!-- 31B Dense -->
+  <rect x="620" y="205" width="200" height="120" rx="10" fill="url(#denseGrad)" stroke="#1565c0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="720" y="232" text-anchor="middle" fill="#0d47a1" font-size="15" font-weight="bold">Ornith-1.0-31B</text>
+  <text x="720" y="252" text-anchor="middle" fill="#1565c0" font-size="11">Dense - 31 Billion Parameters</text>
+  <line x1="640" y1="262" x2="800" y2="262" stroke="#90caf9" stroke-width="1"/>
+  <text x="720" y="280" text-anchor="middle" fill="#37474f" font-size="10">Based on Gemma 4</text>
+  <text x="720" y="296" text-anchor="middle" fill="#37474f" font-size="10">bf16, FP8</text>
+  <text x="720" y="312" text-anchor="middle" fill="#37474f" font-size="10">Balanced local/server</text>
+
+  <!-- MoE Models Section -->
+  <text x="450" y="195" text-anchor="middle" fill="#c62828" font-size="12" font-weight="600">MoE ARCHITECTURE</text>
+
+  <!-- 35B MoE -->
+  <rect x="260" y="205" width="180" height="120" rx="10" fill="url(#moeGrad)" stroke="#c62828" stroke-width="2" filter="url(#shadow)"/>
+  <text x="350" y="232" text-anchor="middle" fill="#b71c1c" font-size="15" font-weight="bold">Ornith-1.0-35B</text>
+  <text x="350" y="252" text-anchor="middle" fill="#c62828" font-size="11">MoE - 35B Parameters</text>
+  <line x1="280" y1="262" x2="420" y2="262" stroke="#ef9a9a" stroke-width="1"/>
+  <text x="350" y="280" text-anchor="middle" fill="#37474f" font-size="10">Efficiency + Performance</text>
+  <text x="350" y="296" text-anchor="middle" fill="#37474f" font-size="10">bf16, FP8, GGUF</text>
+  <text x="350" y="312" text-anchor="middle" fill="#37474f" font-size="10">Beats larger dense models</text>
+
+  <!-- 397B MoE -->
+  <rect x="460" y="205" width="140" height="120" rx="10" fill="url(#moeGrad)" stroke="#c62828" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="455" y="200" width="150" height="130" rx="12" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="530" y="232" text-anchor="middle" fill="#b71c1c" font-size="14" font-weight="bold">Ornith-1.0</text>
+  <text x="530" y="248" text-anchor="middle" fill="#b71c1c" font-size="14" font-weight="bold">397B</text>
+  <text x="530" y="266" text-anchor="middle" fill="#c62828" font-size="10">FLAGSHIP MoE</text>
+  <line x1="475" y1="275" x2="585" y2="275" stroke="#ef9a9a" stroke-width="1"/>
+  <text x="530" y="292" text-anchor="middle" fill="#37474f" font-size="10">bf16, FP8</text>
+  <text x="530" y="308" text-anchor="middle" fill="#37474f" font-size="10">Multi-GPU required</text>
+  <text x="530" y="322" text-anchor="middle" fill="#37474f" font-size="10">Max performance</text>
+
+  <!-- Common Features Box -->
+  <rect x="100" y="370" width="700" height="130" rx="10" fill="white" stroke="#546e7a" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="450" y="395" text-anchor="middle" fill="#263238" font-size="14" font-weight="bold">Shared Capabilities Across All Variants</text>
+  <line x1="150" y1="405" x2="750" y2="405" stroke="#eceff1" stroke-width="1"/>
+
+  <text x="200" y="430" text-anchor="middle" fill="#37474f" font-size="11">262K Context</text>
+  <rect x="140" y="415" width="120" height="22" rx="4" fill="#e8eaf6" stroke="#7986cb" stroke-width="1"/>
+  <text x="200" y="430" text-anchor="middle" fill="#283593" font-size="11">262K Context</text>
+
+  <rect x="280" y="415" width="140" height="22" rx="4" fill="#e8eaf6" stroke="#7986cb" stroke-width="1"/>
+  <text x="350" y="430" text-anchor="middle" fill="#283593" font-size="11">Self-Scaffolding RL</text>
+
+  <rect x="440" y="415" width="130" height="22" rx="4" fill="#e8eaf6" stroke="#7986cb" stroke-width="1"/>
+  <text x="505" y="430" text-anchor="middle" fill="#283593" font-size="11">Tool Calling</text>
+
+  <rect x="590" y="415" width="160" height="22" rx="4" fill="#e8eaf6" stroke="#7986cb" stroke-width="1"/>
+  <text x="670" y="430" text-anchor="middle" fill="#283593" font-size="11">Reasoning Traces</text>
+
+  <rect x="140" y="450" width="120" height="22" rx="4" fill="#e8eaf6" stroke="#7986cb" stroke-width="1"/>
+  <text x="200" y="465" text-anchor="middle" fill="#283593" font-size="11">MIT License</text>
+
+  <rect x="280" y="450" width="140" height="22" rx="4" fill="#e8eaf6" stroke="#7986cb" stroke-width="1"/>
+  <text x="350" y="465" text-anchor="middle" fill="#283593" font-size="11">OpenAI-Compatible</text>
+
+  <rect x="440" y="450" width="130" height="22" rx="4" fill="#e8eaf6" stroke="#7986cb" stroke-width="1"/>
+  <text x="505" y="465" text-anchor="middle" fill="#283593" font-size="11">vLLM / SGLang</text>
+
+  <rect x="590" y="450" width="160" height="22" rx="4" fill="#e8eaf6" stroke="#7986cb" stroke-width="1"/>
+  <text x="670" y="465" text-anchor="middle" fill="#283593" font-size="11">Agentic Coding Focus</text>
+</svg>

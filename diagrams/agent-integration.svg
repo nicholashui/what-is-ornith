@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 500" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <filter id="shAgent">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrAgent" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#37474f"/>
+    </marker>
+  </defs>
+
+  <rect width="850" height="500" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="850" height="50" fill="#4a148c" rx="8"/>
+  <rect x="0" y="25" width="850" height="25" fill="#4a148c"/>
+  <text x="425" y="33" text-anchor="middle" fill="white" font-size="20" font-weight="bold">Agent Framework Integration Patterns</text>
+
+  <!-- Central Ornith Model -->
+  <rect x="310" y="70" width="230" height="70" rx="12" fill="#ede7f6" stroke="#6a1b9a" stroke-width="2.5" filter="url(#shAgent)"/>
+  <text x="425" y="98" text-anchor="middle" fill="#4a148c" font-size="16" font-weight="bold">Ornith-1.0 Model</text>
+  <text x="425" y="118" text-anchor="middle" fill="#6a1b9a" font-size="11">OpenAI-Compatible API Endpoint</text>
+  <text x="425" y="132" text-anchor="middle" fill="#7b1fa2" font-size="10">localhost:8000/v1</text>
+
+  <!-- Agent Frameworks (Left Column) -->
+  <text x="130" y="175" text-anchor="middle" fill="#263238" font-size="12" font-weight="600">AGENT FRAMEWORKS</text>
+
+  <rect x="30" y="190" width="200" height="55" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5" filter="url(#shAgent)"/>
+  <text x="130" y="213" text-anchor="middle" fill="#0d47a1" font-size="12" font-weight="bold">Hermes Agent</text>
+  <text x="130" y="232" text-anchor="middle" fill="#1976d2" font-size="10">Multi-tool orchestration</text>
+
+  <rect x="30" y="258" width="200" height="55" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5" filter="url(#shAgent)"/>
+  <text x="130" y="281" text-anchor="middle" fill="#0d47a1" font-size="12" font-weight="bold">OpenHands</text>
+  <text x="130" y="300" text-anchor="middle" fill="#1976d2" font-size="10">SWE-Bench oriented agent</text>
+
+  <rect x="30" y="326" width="200" height="55" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5" filter="url(#shAgent)"/>
+  <text x="130" y="349" text-anchor="middle" fill="#0d47a1" font-size="12" font-weight="bold">OpenClaw</text>
+  <text x="130" y="368" text-anchor="middle" fill="#1976d2" font-size="10">Claw-based agentic coding</text>
+
+  <rect x="30" y="394" width="200" height="55" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5" filter="url(#shAgent)"/>
+  <text x="130" y="417" text-anchor="middle" fill="#0d47a1" font-size="12" font-weight="bold">OpenCode</text>
+  <text x="130" y="436" text-anchor="middle" fill="#1976d2" font-size="10">Terminal-based code agent</text>
+
+  <!-- Local Deployment (Right Column) -->
+  <text x="720" y="175" text-anchor="middle" fill="#263238" font-size="12" font-weight="600">LOCAL DEPLOYMENT</text>
+
+  <rect x="620" y="190" width="200" height="55" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5" filter="url(#shAgent)"/>
+  <text x="720" y="213" text-anchor="middle" fill="#bf360c" font-size="12" font-weight="bold">Ollama</text>
+  <text x="720" y="232" text-anchor="middle" fill="#e65100" font-size="10">One-command GGUF serving</text>
+
+  <rect x="620" y="258" width="200" height="55" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5" filter="url(#shAgent)"/>
+  <text x="720" y="281" text-anchor="middle" fill="#bf360c" font-size="12" font-weight="bold">llama.cpp</text>
+  <text x="720" y="300" text-anchor="middle" fill="#e65100" font-size="10">Flexible GGUF inference</text>
+
+  <rect x="620" y="326" width="200" height="55" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5" filter="url(#shAgent)"/>
+  <text x="720" y="349" text-anchor="middle" fill="#bf360c" font-size="12" font-weight="bold">Unsloth</text>
+  <text x="720" y="368" text-anchor="middle" fill="#e65100" font-size="10">Fine-tuning + inference</text>
+
+  <rect x="620" y="394" width="200" height="55" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5" filter="url(#shAgent)"/>
+  <text x="720" y="417" text-anchor="middle" fill="#bf360c" font-size="12" font-weight="bold">MCP Servers</text>
+  <text x="720" y="436" text-anchor="middle" fill="#e65100" font-size="10">Tool protocol integration</text>
+
+  <!-- Center connection pattern -->
+  <rect x="280" y="190" width="290" height="270" rx="10" fill="none" stroke="#9e9e9e" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="425" y="210" text-anchor="middle" fill="#616161" font-size="11" font-weight="600">COMMUNICATION LAYER</text>
+
+  <!-- Connection items in center -->
+  <rect x="310" y="225" width="230" height="35" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="425" y="247" text-anchor="middle" fill="#4a148c" font-size="11">HTTP REST (JSON)</text>
+
+  <rect x="310" y="270" width="230" height="35" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="425" y="292" text-anchor="middle" fill="#4a148c" font-size="11">Server-Sent Events (Streaming)</text>
+
+  <rect x="310" y="315" width="230" height="35" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="425" y="337" text-anchor="middle" fill="#4a148c" font-size="11">Tool Calling (function schema)</text>
+
+  <rect x="310" y="360" width="230" height="35" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="425" y="382" text-anchor="middle" fill="#4a148c" font-size="11">Reasoning Traces (think blocks)</text>
+
+  <rect x="310" y="405" width="230" height="35" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="425" y="427" text-anchor="middle" fill="#4a148c" font-size="11">MCP Protocol (stdio/SSE)</text>
+
+  <!-- Connecting lines left -->
+  <line x1="230" y1="217" x2="310" y2="242" stroke="#37474f" stroke-width="1" marker-end="url(#arrAgent)"/>
+  <line x1="230" y1="285" x2="310" y2="287" stroke="#37474f" stroke-width="1" marker-end="url(#arrAgent)"/>
+  <line x1="230" y1="353" x2="310" y2="332" stroke="#37474f" stroke-width="1" marker-end="url(#arrAgent)"/>
+  <line x1="230" y1="421" x2="310" y2="422" stroke="#37474f" stroke-width="1" marker-end="url(#arrAgent)"/>
+
+  <!-- Connecting lines right -->
+  <line x1="540" y1="242" x2="620" y2="217" stroke="#37474f" stroke-width="1" marker-end="url(#arrAgent)"/>
+  <line x1="540" y1="287" x2="620" y2="285" stroke="#37474f" stroke-width="1" marker-end="url(#arrAgent)"/>
+  <line x1="540" y1="332" x2="620" y2="353" stroke="#37474f" stroke-width="1" marker-end="url(#arrAgent)"/>
+  <line x1="540" y1="422" x2="620" y2="421" stroke="#37474f" stroke-width="1" marker-end="url(#arrAgent)"/>
+
+  <!-- Bottom note -->
+  <rect x="150" y="465" width="550" height="25" rx="5" fill="#e8f5e9" stroke="#4caf50" stroke-width="1"/>
+  <text x="425" y="482" text-anchor="middle" fill="#1b5e20" font-size="11" font-weight="bold">All integrations use standard OpenAI-compatible endpoint - no custom SDK required</text>
+</svg>

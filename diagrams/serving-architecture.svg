@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 520" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <filter id="shServe">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrServe" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#455a64"/>
+    </marker>
+  </defs>
+
+  <rect width="850" height="520" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="850" height="50" fill="#1b5e20" rx="8"/>
+  <rect x="0" y="25" width="850" height="25" fill="#1b5e20"/>
+  <text x="425" y="33" text-anchor="middle" fill="white" font-size="20" font-weight="bold">Production Serving Architecture</text>
+
+  <!-- Client Layer -->
+  <text x="425" y="75" text-anchor="middle" fill="#263238" font-size="13" font-weight="600">CLIENT APPLICATIONS</text>
+
+  <rect x="50" y="85" width="130" height="50" rx="8" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.5" filter="url(#shServe)"/>
+  <text x="115" y="113" text-anchor="middle" fill="#1a237e" font-size="11" font-weight="bold">IDE Plugin</text>
+
+  <rect x="210" y="85" width="130" height="50" rx="8" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.5" filter="url(#shServe)"/>
+  <text x="275" y="113" text-anchor="middle" fill="#1a237e" font-size="11" font-weight="bold">Agent Framework</text>
+
+  <rect x="370" y="85" width="130" height="50" rx="8" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.5" filter="url(#shServe)"/>
+  <text x="435" y="113" text-anchor="middle" fill="#1a237e" font-size="11" font-weight="bold">Web Application</text>
+
+  <rect x="530" y="85" width="130" height="50" rx="8" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.5" filter="url(#shServe)"/>
+  <text x="595" y="113" text-anchor="middle" fill="#1a237e" font-size="11" font-weight="bold">CLI Tool</text>
+
+  <rect x="690" y="85" width="130" height="50" rx="8" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.5" filter="url(#shServe)"/>
+  <text x="755" y="113" text-anchor="middle" fill="#1a237e" font-size="11" font-weight="bold">MCP Server</text>
+
+  <!-- Arrows down -->
+  <path d="M 425 135 L 425 165" stroke="#455a64" stroke-width="1.5" fill="none" marker-end="url(#arrServe)"/>
+
+  <!-- API Layer -->
+  <rect x="150" y="170" width="550" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" filter="url(#shServe)"/>
+  <text x="425" y="195" text-anchor="middle" fill="#1b5e20" font-size="14" font-weight="bold">OpenAI-Compatible REST API (v1/chat/completions)</text>
+  <text x="425" y="215" text-anchor="middle" fill="#2e7d32" font-size="11">Streaming SSE | Tool Calling | Reasoning Traces | JSON Mode</text>
+
+  <!-- Arrow down -->
+  <path d="M 425 230 L 425 260" stroke="#455a64" stroke-width="1.5" fill="none" marker-end="url(#arrServe)"/>
+
+  <!-- Serving Engines -->
+  <text x="425" y="278" text-anchor="middle" fill="#263238" font-size="13" font-weight="600">SERVING ENGINES</text>
+
+  <rect x="80" y="288" width="220" height="100" rx="10" fill="#fff3e0" stroke="#e65100" stroke-width="2" filter="url(#shServe)"/>
+  <text x="190" y="312" text-anchor="middle" fill="#bf360c" font-size="14" font-weight="bold">vLLM</text>
+  <text x="190" y="332" text-anchor="middle" fill="#e65100" font-size="10">qwen3_xml tool-call parser</text>
+  <text x="190" y="348" text-anchor="middle" fill="#e65100" font-size="10">qwen3 reasoning parser</text>
+  <text x="190" y="364" text-anchor="middle" fill="#e65100" font-size="10">Prefix caching enabled</text>
+  <text x="190" y="380" text-anchor="middle" fill="#ff8f00" font-size="10">Requires: vLLM >= 0.19.1</text>
+
+  <rect x="320" y="288" width="220" height="100" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="2" filter="url(#shServe)"/>
+  <text x="430" y="312" text-anchor="middle" fill="#b71c1c" font-size="14" font-weight="bold">SGLang</text>
+  <text x="430" y="332" text-anchor="middle" fill="#c62828" font-size="10">qwen3_coder tool-call parser</text>
+  <text x="430" y="348" text-anchor="middle" fill="#c62828" font-size="10">qwen3 reasoning parser</text>
+  <text x="430" y="364" text-anchor="middle" fill="#c62828" font-size="10">Static memory fraction</text>
+  <text x="430" y="380" text-anchor="middle" fill="#e53935" font-size="10">Requires: SGLang >= 0.5.9</text>
+
+  <rect x="560" y="288" width="220" height="100" rx="10" fill="#e8eaf6" stroke="#3949ab" stroke-width="2" filter="url(#shServe)"/>
+  <text x="670" y="312" text-anchor="middle" fill="#1a237e" font-size="14" font-weight="bold">llama.cpp / Ollama</text>
+  <text x="670" y="332" text-anchor="middle" fill="#3949ab" font-size="10">GGUF quantized models</text>
+  <text x="670" y="348" text-anchor="middle" fill="#3949ab" font-size="10">CPU + GPU offloading</text>
+  <text x="670" y="364" text-anchor="middle" fill="#3949ab" font-size="10">Consumer hardware</text>
+  <text x="670" y="380" text-anchor="middle" fill="#5c6bc0" font-size="10">Best for: 9B local deployment</text>
+
+  <!-- Arrow down -->
+  <path d="M 425 388 L 425 415" stroke="#455a64" stroke-width="1.5" fill="none" marker-end="url(#arrServe)"/>
+
+  <!-- Hardware Layer -->
+  <rect x="100" y="420" width="650" height="80" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="1.5" filter="url(#shServe)"/>
+  <text x="425" y="445" text-anchor="middle" fill="#263238" font-size="13" font-weight="bold">HARDWARE BACKENDS</text>
+
+  <rect x="130" y="455" width="140" height="30" rx="4" fill="#bbdefb" stroke="#1976d2" stroke-width="1"/>
+  <text x="200" y="474" text-anchor="middle" fill="#0d47a1" font-size="10">Single GPU (9B/31B)</text>
+
+  <rect x="290" y="455" width="140" height="30" rx="4" fill="#c8e6c9" stroke="#388e3c" stroke-width="1"/>
+  <text x="360" y="474" text-anchor="middle" fill="#1b5e20" font-size="10">Multi-GPU (35B/397B)</text>
+
+  <rect x="450" y="455" width="140" height="30" rx="4" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+  <text x="520" y="474" text-anchor="middle" fill="#f57f17" font-size="10">CPU + Apple Silicon</text>
+
+  <rect x="610" y="455" width="120" height="30" rx="4" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="670" y="474" text-anchor="middle" fill="#4a148c" font-size="10">Cloud (A100/H100)</text>
+</svg>
